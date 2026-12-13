@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Botonera Tangalanga</title>
+<meta name="description" content="La botonera del Dr. Tangalanga: sus frases e insultos más célebres.">
+<meta name="theme-color" content="#2b1d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #2b1d14;
+    --panel: #f1e3c2;
+    --ink: #2b1d14;
+    --rust: #c4471f;
+    --mustard: #e0a526;
+    --olive: #6f7a2e;
+    --cream: #fbf3df;
+    --shadow: #1a110b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 10%, #3d2a1d 0, transparent 45%),
+      repeating-linear-gradient(45deg, #2b1d14 0 14px, #2f2016 14px 28px);
+    color: var(--ink);
+    font-family: "Courier Prime", ui-monospace, monospace;
+    -webkit-tap-highlight-color: transparent;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  header {
+    background: var(--panel);
+    border: 4px solid var(--ink);
+    border-radius: 22px;
+    box-shadow: 0 8px 0 var(--shadow);
+    padding: 18px 20px 16px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .dial { flex: 0 0 auto; width: 74px; height: 74px; }
+  .dial.ringing { animation: ring .35s ease-in-out infinite; }
+  @keyframes ring { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-9deg) } 75% { transform: rotate(9deg) } }
+  h1 {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-weight: 400;
+    margin: 0;
+    font-size: clamp(28px, 7vw, 52px);
+    line-height: .95;
+    color: var(--rust);
+    text-shadow: 3px 3px 0 var(--mustard);
+    letter-spacing: .5px;
+  }
+  .sub { margin: 6px 0 0; font-size: 15px; }
+
+  .bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin: 22px 0 14px;
+  }
+  .tab, .ctl {
+    font: 700 15px "Courier Prime", monospace;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: var(--cream);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow);
+    transition: transform .06s, box-shadow .06s;
+  }
+  .tab[aria-pressed="true"] { background: var(--mustard); }
+  .ctl.random { background: var(--rust); color: var(--cream); }
+  .ctl.stop { background: var(--olive); color: var(--cream); }
+  .tab:active, .ctl:active { transform: translateY(4px); box-shadow: 0 0 0 var(--shadow); }
+  .spacer { flex: 1; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .btn {
+    --p: 0;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    border: 4px solid var(--ink);
+    border-radius: 18px;
+    padding: 14px 14px 16px;
+    min-height: 118px;
+    cursor: pointer;
+    color: var(--ink);
+    background: var(--cream);
+    box-shadow: 0 7px 0 var(--shadow);
+    transition: transform .06s, box-shadow .06s;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .btn.insultos { background: #f6d7c2; }
+  .btn.clasicos { background: #f3e7b5; }
+  .btn::after {
+    content: "";
+    position: absolute; left: 0; bottom: 0; height: 6px;
+    width: calc(var(--p) * 100%);
+    background: var(--rust);
+  }
+  .btn:active, .btn.playing { transform: translateY(6px); box-shadow: 0 1px 0 var(--shadow); }
+  .btn.playing { background: var(--mustard); }
+  .btn .t {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-size: 20px; line-height: 1.05;
+    padding-right: 24px;
+  }
+  .btn .q { font-size: 14px; line-height: 1.3; font-style: italic; }
+  .btn .n {
+    position: absolute; top: 10px; right: 12px;
+    font: 700 12px "Courier Prime", monospace; opacity: .55;
+  }
+  .btn:focus-visible, .tab:focus-visible, .ctl:focus-visible { outline: 3px dashed var(--mustard); outline-offset: 3px; }
+
+  footer {
+    margin-top: 28px;
+    color: #d9c7a2;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  footer b { color: var(--mustard); }
+  @media (max-width: 460px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { min-height: 104px; padding: 12px 10px 14px; }
+    .btn .t { font-size: 17px; }
+    .btn .q { font-size: 12.5px; }
+    .dial { width: 58px; height: 58px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="dial" id="dial" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#c4471f" stroke="#2b1d14" stroke-width="5"/>
+      <g fill="#fbf3df" stroke="#2b1d14" stroke-width="3">
+        <circle cx="50" cy="19" r="8"/><circle cx="72" cy="28" r="8"/><circle cx="81" cy="50" r="8"/>
+        <circle cx="72" cy="72" r="8"/><circle cx="50" cy="81" r="8"/><circle cx="28" cy="72" r="8"/>
+        <circle cx="19" cy="50" r="8"/><circle cx="28" cy="28" r="8"/>
+      </g>
+      <circle cx="50" cy="50" r="15" fill="#e0a526" stroke="#2b1d14" stroke-width="4"/>
+    </svg>
+    <div>
+      <h1>Dr. Tangalanga</h1>
+      <p class="sub">La botonera. Tocá y que atienda el que sea.</p>
+    </div>
+  </header>
+
+  <div class="bar" role="toolbar">
+    <button class="tab" data-f="todos" aria-pressed="true">Todos</button>
+    <button class="tab" data-f="insultos" aria-pressed="false">Insultos</button>
+    <button class="tab" data-f="clasicos" aria-pressed="false">Clásicos</button>
+    <span class="spacer"></span>
+    <button class="ctl random" id="random">Al azar</button>
+    <button class="ctl stop" id="stop">Cortar</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    Frases de los llamados del <b>Dr. Tangalanga</b> (Julio Victorio De Rissio, 1916&ndash;2013).<br>
+    Voz sintética: no es la grabación original. Contenido para adultos.
+  </footer>
+</div>
+
+<script>
+const grid = document.getElementById("grid");
+const dial = document.getElementById("dial");
+const player = new Audio();
+let current = null;
+let phrases = [];
+
+function stop() {
+  player.pause();
+  if (current) { current.classList.remove("playing"); current.style.setProperty("--p", 0); }
+  current = null;
+  dial.classList.remove("ringing");
+}
+
+function play(btn) {
+  const same = current === btn;
+  stop();
+  if (same) return;
+  current = btn;
+  btn.classList.add("playing");
+  dial.classList.add("ringing");
+  player.src = btn.dataset.src;
+  player.currentTime = 0;
+  player.play();
+}
+
+player.addEventListener("timeupdate", () => {
+  if (current && player.duration) current.style.setProperty("--p", player.currentTime / player.duration);
+});
+player.addEventListener("ended", stop);
+
+function render(list) {
+  grid.innerHTML = "";
+  list.forEach((p) => {
+    const b = document.createElement("button");
+    b.className = "btn " + p.section;
+    b.dataset.src = p.src;
+    b.dataset.section = p.section;
+    b.innerHTML = `<span class="n">${String(p.n).padStart(2, "0")}</span><span class="t"></span><span class="q"></span>`;
+    b.querySelector(".t").textContent = p.title;
+    b.querySelector(".q").textContent = "“" + p.text + "”";
+    b.addEventListener("click", () => play(b));
+    grid.appendChild(b);
+  });
+}
+
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-pressed", x === t));
+  const f = t.dataset.f;
+  grid.querySelectorAll(".btn").forEach((b) => { b.hidden = f !== "todos" && b.dataset.section !== f; });
+}));
+
+document.getElementById("stop").addEventListener("click", stop);
+document.getElementById("random").addEventListener("click", () => {
+  const visible = [...grid.querySelectorAll(".btn:not([hidden])")].filter((b) => b !== current);
+  play(visible[Math.floor(Math.random() * visible.length)]);
+});
+
+fetch("phrases.json").then((r) => r.json()).then((data) => {
+  phrases = data.map((p, i) => ({ ...p, n: i + 1 }));
+  render(phrases);
+});
+</script>
+</body>
+</html>
